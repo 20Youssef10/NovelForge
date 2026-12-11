@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="NovelForge">
+  <title>NovelForge</title>
+  <defs>
+    <linearGradient id="emberDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD38A"/>
+      <stop offset="0.48" stop-color="#F0A868"/>
+      <stop offset="1" stop-color="#D2622F"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#101C24"/>
+  <rect x="16.5" y="16.5" width="479" height="479" rx="111.5" fill="none" stroke="#F0A868" stroke-width="7"/>
+
+  <path d="M256 188 C218 150 158 137 92 158 L92 350 C158 330 218 344 256 382 Z"
+        fill="#203746" stroke="#F7F1E5" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M256 188 C294 150 354 137 420 158 L420 350 C354 330 294 344 256 382 Z"
+        fill="#203746" stroke="#F7F1E5" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M256 382 C218 344 158 330 92 350" fill="none" stroke="#F7F1E5" stroke-width="14" stroke-linecap="round"/>
+  <path d="M256 382 C294 344 354 330 420 350" fill="none" stroke="#F7F1E5" stroke-width="14" stroke-linecap="round"/>
+  <path d="M256 188 L256 382" fill="none" stroke="#F7F1E5" stroke-width="14"/>
+
+  <path d="M256 304
+           C222 269 232 224 260 188
+           C262 229 284 238 289 270
+           C293 288 282 305 256 323
+           C231 308 220 294 222 274
+           C231 287 242 299 256 304 Z"
+        fill="url(#emberDark)" stroke="#FFD38A" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M256 304 C244 291 245 273 259 251 C262 277 274 281 256 304 Z" fill="#FFF3C4"/>
+
+  <path d="M122 204 C158 198 194 203 223 220" fill="none" stroke="#91A5AF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M122 238 C158 232 194 237 223 254" fill="none" stroke="#91A5AF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M289 220 C318 203 354 198 390 204" fill="none" stroke="#91A5AF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M289 254 C318 237 354 232 390 238" fill="none" stroke="#91A5AF" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -23,6 +23,7 @@ import argparse
 import json
 import os
 import re
+import struct
 import sys
 import urllib.error
 import urllib.request
@@ -732,8 +733,17 @@ def check_icons(r: Report, manifests: dict[str, dict]) -> None:
             return f"{size / 1024 / 1024:.1f} MiB exceeds the 5 MiB limit"
         if path.suffix.lower() != ".svg":
             try:
-                with Image.open(path) as im:
-                    w, h = im.size
+                if Image is not None:
+                    with Image.open(path) as im:
+                        w, h = im.size
+                elif path.suffix.lower() == ".png":
+                    with path.open("rb") as image:
+                        header = image.read(24)
+                    if len(header) < 24 or header[:8] != b"\x89PNG\r\n\x1a\n":
+                        return "could not be read: invalid PNG signature"
+                    w, h = struct.unpack(">II", header[16:24])
+                else:
+                    return "Pillow is required to validate this image format"
                 if w != h:
                     return f"not square ({w}x{h})"
                 if w < 48:

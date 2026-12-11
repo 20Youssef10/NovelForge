@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="NovelForge composer">
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#172D3B"/>
+  <path d="M256 150 C218 112 158 99 92 120 L92 312 C158 292 218 306 256 344 Z"
+        fill="#F8F1E4" stroke="#F8F1E4" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M256 150 C294 112 354 99 420 120 L420 312 C354 292 294 306 256 344 Z"
+        fill="#F8F1E4" stroke="#F8F1E4" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M256 344 L256 150" fill="none" stroke="#172D3B" stroke-width="12"/>
+  <path d="M256 276 C222 241 232 196 260 160 C262 201 284 210 289 242 C293 260 282 277 256 295 C231 280 220 266 222 246 C231 259 242 271 256 276 Z"
+        fill="#D2622F" stroke="#F0A868" stroke-width="7"/>
+</svg>
