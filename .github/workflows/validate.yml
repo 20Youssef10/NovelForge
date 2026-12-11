@@ -32,6 +32,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run regression suite
+        run: python3 -m unittest discover -s tests -v
+
       # Verifies skill spec compliance and substance floors, cross-reference
       # integrity, orchestrator routing coverage, manifest version agreement,
       # licence/author agreement, en-GB spelling, and the discovery symlinks.

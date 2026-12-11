@@ -5,6 +5,30 @@ All notable changes to NovelForge are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.0] — 2026-12-11
+
+### Added
+
+- Read-only project integrity and health reports, plus graph-led canon impact
+  previews with cited file references.
+- Import evidence verification for verbatim excerpts, source-relative paths, and
+  line ranges.
+- Structured branch comparison and merge proposals, and optional author-confirmed
+  scaffold profiles.
+- Deterministic skill-contract and cross-host compatibility smoke tests in CI.
+
+### Changed
+
+- Refreshed the light/dark NovelForge logo and composer icons around a book-and-flame
+  identity, with SVG sources and 512×512 PNG assets.
+- Updated import, branch, project-status, and canon-impact workflows to use the
+  new verification and reporting tools.
+
+### Fixed
+
+- Corrected SessionStart obligation counts, catalog payload drift detection, and
+  icon validation without Pillow; updated stale skill and engine counts.
+
 ## [2.6.0] — 2026-10-01
 
 ### Added

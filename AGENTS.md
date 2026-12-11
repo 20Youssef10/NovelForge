@@ -5,7 +5,7 @@ write a novel, load the `novel-orchestrator` skill instead.
 
 ## What this repository is
 
-A skills-first agent plugin. 50 skills, 59 templates, 19 slash commands, a session
+A skills-first agent plugin. 50 skills, 60 templates, 20 slash commands, a session
 hook, and a worked example project. Installable as a plugin for Claude Code,
 Copilot, Codex, ChatGPT, OpenCode, and Gemini CLI, or through the skills.sh
 registry for 20-plus agents.

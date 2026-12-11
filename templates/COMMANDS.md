@@ -4,6 +4,7 @@ Natural language is accepted; these are the canonical shorthands. Commands resol
 
 ## Project
 `/novel create` — initialise a project
+`/novel check` — check project record integrity without changing files
 `/novel status` — inspect project health and open decisions
 `/novel report` — produce an agent report
 `/bible update` — update the Novel Bible

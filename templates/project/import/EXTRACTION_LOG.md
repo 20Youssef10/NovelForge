@@ -2,9 +2,9 @@
 
 Every fact discovered from the manuscript, with its source. An extraction without a citation becomes a guess that later work will trust.
 
-| ID | Fact | Type | Source (chapter / scene) | Confidence | Canon status | Note |
-| --- | --- | --- | --- | --- | --- | --- |
-| | | character / location / faction / object / term / event | | certain / probable / uncertain | UNRESOLVED / SERIES_CANON / NOVEL_CANON | |
+| ID | Fact | Type | Source (chapter / scene) | Source file | Source lines | Verbatim evidence | Confidence | Canon status | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | | | | |
 
 ## Name ambiguities
 Characters or places appearing under more than one name. Do not merge without an author decision.
@@ -28,6 +28,21 @@ Foreshadowing and obligations present in the draft, including ones with no recor
 | | | | | | PLANTED / PAID_OFF / ABANDONED / RETCON_REQUIRED |
 
 Abandoned and forgotten setups are recorded with the reason unknown rather than assumed intentional.
+
+## Evidence verification
+
+Keep the source manuscript unchanged. For every extraction, record a source-relative
+file path, a one-based line or line range, and a short verbatim excerpt. The quote
+must occur within that exact range. Run the bundled verifier after extraction;
+use `--strict` to fail on rows with missing citations:
+
+```bash
+python3 <NovelForge-install>/scripts/verify_import.py <project-root> \
+  --source-root <manuscript-text-root> --strict
+```
+
+Sources must be UTF-8 text files (for example `.txt` or `.md`). Never replace an
+unavailable or ambiguous quote with a paraphrase and call it verified.
 
 ## Style sample
 Passages the author confirms as characteristic, used as the Style DNA baseline.
