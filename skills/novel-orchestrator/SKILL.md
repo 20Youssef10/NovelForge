@@ -43,6 +43,9 @@ Route only to the specialists the task requires. Use `context-manager` for any m
 | Domain | Route to |
 | --- | --- |
 | Project setup from scratch | `project-scaffold`, `project-settings` |
+| Project record integrity check | `check_project.py`, `narrative-graph`, `payoff-debt` |
+| Project health summary | `project_report.py`, `quality-gate`, `payoff-debt` |
+| Canon change impact preview | `canon-manager`, `impact_preview.py` |
 | Existing draft intake | `manuscript-import` |
 | Project-wide or multi-engine audit | `cross-engine-audit` |
 | Context sizing and trimming | `context-budget` |

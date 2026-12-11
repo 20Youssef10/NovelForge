@@ -5,6 +5,8 @@ Run before any change to established canon. The purpose is to find everything th
 Proposed change (one sentence, in canon terms):
 Proposed by:
 Date:
+Impact preview command and branch:
+Preview limitations or domains not checked:
 
 ## Classification
 Current canon state of the affected fact:

@@ -6,6 +6,11 @@ valid state: it means the decision has not been made, and the agent must not gue
 Read by the orchestrator for every routing decision. Settings never override the
 author's current instruction, and never override canon.
 
+## Scaffold profile
+Selected profile: UNRESOLVED / MINIMAL / MYSTERY / SERIES / POWER_FANTASY / CUSTOM
+Confirmed domains:
+Domains deliberately skipped and why:
+
 ## Narration
 POV model: UNRESOLVED
 Default POV character: UNRESOLVED

@@ -30,7 +30,9 @@ Never merge silently. Before merging:
 4. Confirm HIGH-risk items with the author.
 5. Reconcile both chronologies and both canon sets; do not assume one supersedes the other.
 
-After a merge, run orphan and dead-edge checks on the graph, re-verify open obligations, and invalidate branch-scoped memory.
+For every proposed merge, compare the branch and its parent/main across affected domains and complete `templates/project/versions/MERGE_PROPOSAL.md`. Cite the records behind each difference, identify conflicts individually, and leave author decisions `PENDING` until given. A completed proposal is not permission to merge. Never merge by copying branch files wholesale or by treating a clean text diff as narrative approval.
+
+After an explicitly approved merge, run orphan and dead-edge checks on the graph, re-verify open obligations, and invalidate branch-scoped memory.
 
 ## Retcons
 

@@ -4,7 +4,7 @@ Import existing prose without damaging it. The prose is the artefact of record; 
 
 ## Principle
 
-Import derives structure from what is already written. Nothing is invented, nothing is corrected, and nothing is silently normalised. Where the draft contradicts itself, record the contradiction as `UNRESOLVED` and let the author decide — a discovery phase that quietly fixes things is a rewrite in disguise.
+Import derives structure from what is already written. Nothing is invented, nothing is corrected, and nothing is silently normalised. Preserve the author's sentences exactly. The prose source is never edited during intake. Where the draft contradicts itself, record the contradiction as `UNRESOLVED` and let the author decide — a discovery phase that quietly fixes things is a rewrite in disguise.
 
 ## Phased, with approval between phases
 
@@ -21,7 +21,12 @@ Present findings and get approval before writing project files. Intake is the la
 
 ## Extraction discipline
 
-- **Cite everything.** Every extracted fact records the chapter or scene it came from. An unsourced extraction is a guess that will be trusted later.
+- **Cite and verify every extraction.** Record the chapter or scene, source-relative file path, one-based source line range, and a short verbatim excerpt in `import/EXTRACTION_LOG.md`. Sources must be UTF-8 text; if a manuscript is in another format, work from a faithful text export and keep the original unchanged. An unsourced extraction is a guess that will be trusted later. Run the bundled utility from the NovelForge installation before treating evidence as verified:
+
+  ```bash
+  python3 <NovelForge-install>/scripts/verify_import.py <project-root> \
+    --source-root <source-root> --strict
+  ```
 - **Names are not identities.** A character appearing under two names may be one person, two people, or a deliberate reveal. Record the ambiguity; do not merge.
 - **Infer Style DNA from a sample, then confirm.** Ask the author which passages feel characteristic rather than deriving it purely statistically, and record the answer as the baseline.
 - **Distinguish author intent from artefact.** A dangling setup may be intentional, forgotten, or abandoned. Record all three possibilities rather than assuming one.

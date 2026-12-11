@@ -1,4 +1,4 @@
-# NovelForge v2.6.0
+# NovelForge v2.7.0
 
 [![skills.sh](https://skills.sh/b/20Youssef10/NovelForge)](https://skills.sh/20Youssef10/NovelForge)
 
@@ -139,7 +139,7 @@ If you use the plugin rather than individual skills, install it as a plugin inst
 
 ## Commands
 
-Claude Code users get 19 slash commands from `commands/`: `novel-create`, `novel-import`, `novel-status`, `novel-report`, `plan`, `write`, `critique`, `gate`, `audit`, `setup`, `budget`, `continuity`, `canon-impact`, `branch`, `payoff`, `mystery`, `power`, `style`, `series`.
+Claude Code users get 20 slash commands from `commands/`: `novel-create`, `novel-check`, `novel-import`, `novel-status`, `novel-report`, `plan`, `write`, `critique`, `gate`, `audit`, `setup`, `budget`, `continuity`, `canon-impact`, `branch`, `payoff`, `mystery`, `power`, `style`, `series`.
 
 Other agents get the same workflows by asking in natural language; `templates/COMMANDS.md` is the full command reference.
 
@@ -216,12 +216,38 @@ MIT — see [LICENSE](LICENSE). Copyright (c) 2026 ShinZero. See also
 The repository validates itself. Run the checks before opening a pull request:
 
 ```bash
+python3 -m unittest discover -s tests -v
 python3 scripts/validate.py                # offline checks
 python3 scripts/validate.py --schema       # also fetch the live Agent Plugins schema
 python3 scripts/validate.py --strict       # treat warnings as failures
 ```
 
-CI runs the same validator on every push and pull request.
+CI runs the regression suite and repository validator on every push and pull
+request.
+
+### Novel project utilities
+
+These read-only tools check project records and imported evidence; they never edit
+the manuscript or repair project files:
+
+```bash
+python3 scripts/check_project.py /path/to/novel-project
+python3 scripts/project_report.py /path/to/novel-project
+python3 scripts/impact_preview.py /path/to/novel-project C-001 --branch MAIN
+python3 scripts/verify_import.py /path/to/novel-project \
+  --source-root /path/to/plain-text-manuscript --strict
+```
+
+The project checker validates populated graph registers, obligation IDs/statuses,
+and approval settings while allowing unused domains to remain absent. The health
+report summarises measured registers; the impact preview traces active graph
+neighbours and exact file references but is not a complete semantic audit. The
+import verifier checks each logged verbatim excerpt against the declared UTF-8
+source file and line range. `/novel check` exposes the project integrity workflow.
+Optional scaffold profiles (`MINIMAL`, `MYSTERY`, `SERIES`, `POWER_FANTASY`, and
+`CUSTOM`) suggest domains but never create them without author confirmation.
+The regression suite includes offline host-discovery smoke tests and deterministic
+policy-contract checks; it is not a live model-quality evaluation.
 
 ### What the validator enforces
 

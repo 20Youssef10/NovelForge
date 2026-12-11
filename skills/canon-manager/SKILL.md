@@ -23,8 +23,8 @@ Ambiguity between two states is itself a finding. Record it rather than silently
 ## Change procedure
 
 1. State the proposed change in one sentence, in canon terms.
-2. Locate every dependency: graph edges, obligations, chapter plans, character sheets, timeline events, mystery prerequisites, foreshadowing, and affected prose.
-3. Produce an impact analysis using `CHANGE_IMPACT.md`, covering direct files, graph edges, characters and arcs, timeline, information states, obligations, causality, power, factions, themes, style, and branch interactions.
+2. Locate every dependency: graph edges, obligations, chapter plans, character sheets, timeline events, mystery prerequisites, foreshadowing, and affected prose. When the fact has a stable ID, run the bundled read-only `impact_preview.py` from the NovelForge installation to find active graph neighbours and exact references. Treat its output as leads, not proof of completeness; semantic and branch analysis still require review.
+3. Produce an impact analysis using `CHANGE_IMPACT.md`, covering direct files, graph edges, characters and arcs, timeline, information states, obligations, causality, power, factions, themes, style, and branch interactions. Cite the preview output and manually check each relevant domain.
 4. Classify risk against the orchestrator's LOW / MEDIUM / HIGH scale.
 5. Apply LOW-risk local updates automatically. Route MEDIUM for confirmation. Route HIGH for explicit author approval before any edit.
 6. Record the reason, the affected files, the approving authority, and the migration status.

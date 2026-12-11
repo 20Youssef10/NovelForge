@@ -1,0 +1,61 @@
+[
+  {
+    "name": "high-risk changes require approval before execution",
+    "file": "skills/novel-orchestrator/SKILL.md",
+    "required_phrases": [
+      "High-impact changes require explicit approval before execution, not after."
+    ]
+  },
+  {
+    "name": "project canon outranks memory",
+    "file": "skills/memory-manager/SKILL.md",
+    "required_phrases": [
+      "Memory accelerates retrieval. It never replaces project files, and it never outranks them.",
+      "When they disagree, the file wins"
+    ]
+  },
+  {
+    "name": "manuscript imports preserve evidence and uncertainty",
+    "file": "skills/manuscript-import/SKILL.md",
+    "required_phrases": [
+      "Cite and verify every extraction.",
+      "Everything discovered starts as `UNRESOLVED`",
+      "Preserve the author's sentences exactly."
+    ]
+  },
+  {
+    "name": "branch changes remain isolated before merge",
+    "file": "skills/version-control/SKILL.md",
+    "required_phrases": [
+      "A branch is isolated from main canon until explicitly merged.",
+      "Never merge silently."
+    ]
+  },
+  {
+    "name": "multi-file work retrieves targeted context",
+    "file": "skills/context-manager/SKILL.md",
+    "required_phrases": [
+      "Resolve scope before retrieval: WORKSPACE → NOVEL → BRANCH.",
+      "Retrieve only what can affect the present decision."
+    ]
+  },
+  {
+    "name": "branch merge requires a separate proposal and approval",
+    "file": "skills/version-control/SKILL.md",
+    "required_phrases": [
+      "templates/project/versions/MERGE_PROPOSAL.md",
+      "A completed proposal is not permission to merge."
+    ]
+  },
+  {
+    "name": "starter profiles are optional and author-confirmed",
+    "file": "skills/project-scaffold/SKILL.md",
+    "required_phrases": [
+      "Profiles are domain checklists, not genre assumptions or canon.",
+      "Confirm the domains with the author before creating them.",
+      "| `MYSTERY` |",
+      "| `SERIES` |",
+      "| `POWER_FANTASY` |"
+    ]
+  }
+]
