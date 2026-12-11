@@ -4,7 +4,7 @@
 
 A skills-first, agentic novel-writing system for long-form fiction. Supports fantasy, dark fantasy, mystery, thriller, psychological fiction, isekai, cultivation, murim, and hybrid projects.
 
-Every skill is a plain `SKILL.md` following the [Agent Skills](https://agentskills.io/specification) open standard, so the same 48 files work across agents without modification. Per-agent manifests are included for the major plugin hosts.
+Every skill is a plain `SKILL.md` following the [Agent Skills](https://agentskills.io/specification) open standard, so the same 50 files work across agents without modification. Per-agent manifests are included for the major plugin hosts.
 
 ## Install
 
@@ -109,7 +109,7 @@ If you use the plugin rather than individual skills, install it as a plugin inst
 - Multi-novel workspace isolation
 
 ## Architecture
-43 specialist engines plus 5 retained compatibility aliases, routed by `novel-orchestrator`. The system remains skills-first: the Bible is canonical, the graph stores durable dependencies, memory accelerates retrieval but never overrides project files, branches stay isolated until an explicit merge, and high-impact changes sit behind approval gates.
+49 specialist engines plus the orchestrator, routed by `novel-orchestrator`. The system remains skills-first: the Bible is canonical, the graph stores durable dependencies, memory accelerates retrieval but never overrides project files, branches stay isolated until an explicit merge, and high-impact changes sit behind approval gates.
 
 ## Engines
 

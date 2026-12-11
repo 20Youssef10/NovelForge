@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -90,6 +91,54 @@ def count_lines(path: Path, pattern: str) -> int:
         return 0
 
 
+def count_open_obligations(project: Path) -> int:
+    """Count unresolved obligations from the canonical index when available."""
+    index = project / "obligations" / "INDEX.md"
+    if index.is_file():
+        count = 0
+        found = False
+        try:
+            for line in index.read_text(encoding="utf-8", errors="replace").splitlines():
+                stripped = line.strip()
+                if not stripped.startswith("|"):
+                    continue
+                cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+                if not cells or not re.fullmatch(r"O-\d+", cells[0], re.IGNORECASE):
+                    continue
+                found = True
+                status = cells[5].upper() if len(cells) > 5 else ""
+                if status in {"OPEN", "BLOCKED"}:
+                    count += 1
+            if found:
+                return count
+        except OSError:
+            pass
+
+    obligation = project / "obligations" / "OBLIGATION.md"
+    if not obligation.is_file():
+        return 0
+    try:
+        text = obligation.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return 0
+
+    count = 0
+    current_id = False
+    current_status = ""
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("- ID:"):
+            if current_id and current_status in {"OPEN", "BLOCKED"}:
+                count += 1
+            current_id = bool(stripped.split(":", 1)[1].strip())
+            current_status = ""
+        elif stripped.upper().startswith("- STATUS:"):
+            current_status = stripped.split(":", 1)[1].strip().upper()
+    if current_id and current_status in {"OPEN", "BLOCKED"}:
+        count += 1
+    return count
+
+
 def parse_frontmatter_field(text: str, field: str) -> str | None:
     if not text.startswith("---\n"):
         return None
@@ -125,8 +174,7 @@ def main() -> int:
         pov = read_value(bible, "POV model")
         tense = read_value(bible, "Tense")
 
-        obligations = count_lines(project / "obligations" / "INDEX.md", "| F-") + \
-            count_lines(project / "obligations" / "OBLIGATION.md", "- ID:")
+        obligations = count_open_obligations(project)
 
         lines = [
             "",

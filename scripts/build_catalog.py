@@ -126,6 +126,12 @@ def main() -> int:
                 if not (d / rel).is_file():
                     print(f"catalog missing file: {entry['name']}/{rel}", file=sys.stderr)
                     return 1
+                if rel != f"{entry['name']}.md":
+                    original = SKILLS / entry["name"] / rel
+                    catalogued = d / rel
+                    if original.read_bytes() != catalogued.read_bytes():
+                        print(f"catalog payload drifted: {entry['name']}/{rel}", file=sys.stderr)
+                        return 1
             original = SKILLS / entry["name"] / "SKILL.md"
             flattened = d / f"{entry['name']}.md"
             if original.read_text(encoding="utf-8") != \
