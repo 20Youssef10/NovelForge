@@ -1,6 +1,6 @@
 # Foreshadowing
 
-ID:
+ID: (use `FS-###`, distinct from `F-###` findings)
 Setup:
 Planted at (chapter / scene):
 
@@ -12,7 +12,7 @@ Deeper meaning (what it actually establishes):
 Intended payoff:
 Expected window:
 Payoff location:
-Obligation ID:
+Obligation ID: (use `O-###`)
 
 ## Plant assessment
 Visibility — how noticeable: faint / moderate / conspicuous

@@ -10,7 +10,7 @@ Status: `OPEN` · `FULFILLED` · `TRANSFORMED` · `ABANDONED` · `BLOCKED`
 
 | ID | Type | Origin (where created) | Expected window | Priority | Status | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| O-001 | FORESHADOW | Ch 1, Wenna sees her master at the seal stones | Ch 5–7 | high | OPEN | F-002 |
+| O-001 | FORESHADOW | Ch 1, Wenna sees her master at the seal stones | Ch 5–7 | high | OPEN | FS-002 |
 | O-002 | MYSTERY | Ch 1, why the route was sealed | Ch 7–9 | high | OPEN | M-001, tied to U-001 |
 | O-003 | CHARACTER_SETUP | Ch 2, Wenna counts aloud when thinking | Ch 6 | medium | OPEN | |
 | O-004 | CONSEQUENCE | Ch 2, the Cormorant manifest | Ch 6 | high | OPEN | The arithmetic in the choice |

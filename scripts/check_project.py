@@ -7,12 +7,16 @@ import argparse
 import json
 import re
 import sys
+from collections import defaultdict
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 ID_RE = re.compile(r"[A-Z][A-Z0-9]*-\d+", re.IGNORECASE)
 OBLIGATION_STATUSES = {"OPEN", "FULFILLED", "TRANSFORMED", "ABANDONED", "BLOCKED"}
 EDGE_STATUSES = {"ACTIVE", "RETIRED", "CONTRADICTED"}
+CHAPTER_DRAFTED_STATES = {"DRAFTED", "REVISED", "FINAL"}
+OMITTED_MARKERS = ("omitted", "absent", "unplanned", "skipped", "not modelled", "not modeled", "none", "n/a")
+POPULATED_MARKERS = ("filled", "partial", "recorded", "present", "active")
 
 
 @dataclass(frozen=True)
@@ -76,10 +80,154 @@ def tables(path: Path) -> list[tuple[list[str], list[tuple[int, list[str]]]]]:
     return result
 
 
+def section_body(text: str, heading: str) -> str:
+    """Return body under a '## <heading>' heading up to the next level-2 heading."""
+    match = re.search(
+        rf"^##\s+{re.escape(heading)}\s*$([\s\S]*?)(?=^##\s|\Z)",
+        text,
+        re.MULTILINE | re.IGNORECASE,
+    )
+    return match.group(1) if match else ""
+
+
+def parse_chapter_window(window: str) -> list[int]:
+    """Extract chapter numbers covered by a payoff window such as 'Ch 5–7' or 'Ch 7'."""
+    text = window.strip()
+    if not text:
+        return []
+    range_match = re.search(r"(?:ch(?:apter)?\.?\s*)?(\d+)\s*[–—-]\s*(\d+)", text, re.IGNORECASE)
+    if range_match:
+        start, end = int(range_match.group(1)), int(range_match.group(2))
+        if 1 <= start <= end <= start + 50:
+            return list(range(start, end + 1))
+    single_match = re.search(r"(?:ch(?:apter)?\.?\s*)(\d+)\b", text, re.IGNORECASE)
+    if single_match:
+        return [int(single_match.group(1))]
+    return []
+
+
 def add(findings: list[Finding], severity: str, root: Path, path: Path, line: int | None, message: str) -> None:
     rel = path.relative_to(root).as_posix() if path.is_relative_to(root) else path.as_posix()
     location = f"{rel}:{line}" if line else rel
     findings.append(Finding(severity, location, message))
+
+
+def _check_domain_index(project: Path, bible: Path, findings: list[Finding]) -> None:
+    for header, rows in tables(bible):
+        if not {"Domain", "Directory", "State"}.issubset(header):
+            continue
+        dir_col = header.index("Directory")
+        state_col = header.index("State")
+        for line_number, row in rows:
+            raw_dirs = row[dir_col] if dir_col < len(row) else ""
+            state = (row[state_col] if state_col < len(row) else "").strip().lower()
+            if not state or any(marker in state for marker in OMITTED_MARKERS):
+                continue
+            if not any(marker in state for marker in POPULATED_MARKERS):
+                continue
+            for ref in re.findall(r"([A-Za-z0-9_.-]+/?)", raw_dirs):
+                target = project / ref.rstrip("/")
+                if not target.exists():
+                    add(
+                        findings,
+                        "WARN",
+                        project,
+                        bible,
+                        line_number,
+                        f"Domain index claims {ref!r} is {state!r}, but it does not exist on disk.",
+                    )
+        break
+
+
+def _check_register_duplicates(
+    project: Path,
+    path: Path,
+    pattern: str,
+    label: str,
+    findings: list[Finding],
+) -> None:
+    if not path.is_file():
+        return
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return
+    seen: set[str] = set()
+    id_pat = re.compile(rf"^\s*-\s*ID:\s*(`?)({pattern})\1(?:\s|$)", re.IGNORECASE)
+    for line_number, line in enumerate(text.splitlines(), 1):
+        match = id_pat.match(line)
+        if not match:
+            continue
+        item_id = match.group(2).upper()
+        if item_id in seen:
+            add(findings, "ERROR", project, path, line_number, f"Duplicate {label} ID {item_id}.")
+        seen.add(item_id)
+
+
+def _highest_drafted_chapter(project: Path) -> int:
+    chapters_dir = project / "chapters"
+    if not chapters_dir.is_dir():
+        return 0
+    highest = 0
+    for path in chapters_dir.rglob("*.md"):
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        num_match = re.search(r"^\s*(?:Number|Chapter):\s*(\d+)\b", text, re.MULTILINE | re.IGNORECASE)
+        status_match = re.search(r"^\s*Status:\s*(\S+)", text, re.MULTILINE | re.IGNORECASE)
+        if num_match and status_match and status_match.group(1).strip().upper() in CHAPTER_DRAFTED_STATES:
+            highest = max(highest, int(num_match.group(1)))
+    return highest
+
+
+def _check_retcons_and_merges(project: Path, findings: list[Finding]) -> None:
+    retcons = project / "canon" / "retcons.md"
+    if retcons.is_file():
+        for header, rows in tables(retcons):
+            if not {"ID", "Migration"}.issubset(header):
+                continue
+            id_col, mig_col = header.index("ID"), header.index("Migration")
+            seen: set[str] = set()
+            for line_number, row in rows:
+                rid = row[id_col].strip().upper() if id_col < len(row) else ""
+                mig = row[mig_col].strip().upper() if mig_col < len(row) else ""
+                if not re.fullmatch(r"(?:RC|R)-\d+", rid):
+                    continue
+                if rid in seen:
+                    add(findings, "ERROR", project, retcons, line_number, f"Duplicate retcon ID {rid}.")
+                seen.add(rid)
+                if mig and mig != "COMPLETE":
+                    add(
+                        findings,
+                        "WARN",
+                        project,
+                        retcons,
+                        line_number,
+                        f"Retcon {rid} has incomplete migration status {mig!r}.",
+                    )
+            break
+
+    proposal = project / "versions" / "MERGE_PROPOSAL.md"
+    if proposal.is_file():
+        try:
+            text = proposal.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            text = ""
+        branch_match = re.search(r"^\s*Branch:\s*(.+)$", text, re.MULTILINE | re.IGNORECASE)
+        approval_match = re.search(r"^\s*Author approval:\s*(.+)$", text, re.MULTILINE | re.IGNORECASE)
+        if branch_match and approval_match:
+            branch_val = branch_match.group(1).strip()
+            approval_val = approval_match.group(1).strip().upper()
+            if branch_val and "PENDING" in approval_val and "GRANTED" not in approval_val:
+                add(
+                    findings,
+                    "WARN",
+                    project,
+                    proposal,
+                    None,
+                    f"Pending merge proposal for branch {branch_val!r} awaits author approval.",
+                )
 
 
 def check_project(project: Path) -> list[Finding]:
@@ -89,6 +237,8 @@ def check_project(project: Path) -> list[Finding]:
     if not bible.is_file():
         findings.append(Finding("ERROR", "NOVEL_BIBLE.md", "Project marker is missing; select the project root."))
         return findings
+
+    _check_domain_index(project, bible, findings)
 
     nodes_file = project / "graph" / "NODES.md"
     edges_file = project / "graph" / "EDGES.md"
@@ -154,10 +304,13 @@ def check_project(project: Path) -> list[Finding]:
     if obligations_dir.is_dir() and not obligations.is_file():
         add(findings, "WARN", project, obligations_dir, None, "Obligations directory exists but INDEX.md is missing.")
     if obligations.is_file():
+        chapter_load: dict[int, list[str]] = defaultdict(list)
+        highest_drafted = _highest_drafted_chapter(project)
         for header, rows in tables(obligations):
             if not {"ID", "Status"}.issubset(header):
                 continue
             id_col, status_col = header.index("ID"), header.index("Status")
+            win_col = header.index("Expected window") if "Expected window" in header else None
             seen: set[str] = set()
             for line_number, row in rows:
                 obligation_id = row[id_col].strip().upper() if id_col < len(row) else ""
@@ -171,6 +324,55 @@ def check_project(project: Path) -> list[Finding]:
                 seen.add(obligation_id)
                 if status not in OBLIGATION_STATUSES:
                     add(findings, "ERROR", project, obligations, line_number, f"Unknown obligation status {status!r}.")
+                if status in {"OPEN", "BLOCKED"} and win_col is not None and win_col < len(row):
+                    chapters = parse_chapter_window(row[win_col])
+                    for ch in chapters:
+                        chapter_load[ch].append(obligation_id)
+                    if chapters and highest_drafted > max(chapters):
+                        add(
+                            findings,
+                            "WARN",
+                            project,
+                            obligations,
+                            line_number,
+                            f"Obligation {obligation_id} window {row[win_col]!r} is overdue past drafted Chapter {highest_drafted}.",
+                        )
+            for ch in sorted(chapter_load):
+                if len(chapter_load[ch]) >= 3:
+                    add(
+                        findings,
+                        "WARN",
+                        project,
+                        obligations,
+                        None,
+                        f"Overloaded payoff window in Chapter {ch}: {len(chapter_load[ch])} open/blocked obligations ({', '.join(chapter_load[ch])}).",
+                    )
+            break
+
+    _check_register_duplicates(project, project / "canon" / "facts.md", r"C-\d+", "canon fact", findings)
+    _check_register_duplicates(project, project / "canon" / "retcons.md", r"(?:RC|R)-\d+", "retcon", findings)
+    _check_register_duplicates(project, project / "canon" / "unresolved.md", r"U-\d+", "unresolved canon", findings)
+    _check_register_duplicates(project, project / "timeline" / "EVENT.md", r"T-\d+", "timeline event", findings)
+    _check_register_duplicates(project, project / "mysteries" / "MYSTERY.md", r"M-\d+", "mystery", findings)
+
+    foreshadow = project / "foreshadowing" / "FORESHADOW.md"
+    findings_ledger = project / "quality" / "FINDINGS.md"
+    if foreshadow.is_file() and findings_ledger.is_file():
+        try:
+            fs_text = foreshadow.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            fs_text = ""
+        if re.search(r"^\s*-?\s*ID:\s*F-\d+\b", fs_text, re.MULTILINE | re.IGNORECASE):
+            add(
+                findings,
+                "WARN",
+                project,
+                foreshadow,
+                None,
+                "Foreshadowing uses F-### IDs, which collide with quality/FINDINGS.md; prefer FS-###.",
+            )
+
+    _check_retcons_and_merges(project, findings)
 
     settings = project / "PROJECT_SETTINGS.md"
     if settings.is_file():
@@ -179,7 +381,7 @@ def check_project(project: Path) -> list[Finding]:
         except (OSError, UnicodeError) as exc:
             add(findings, "ERROR", project, settings, None, f"Cannot read project settings: {exc}")
         else:
-            match = re.search(r"^Approval strictness:\s*(\S.*)$", text, re.MULTILINE | re.IGNORECASE)
+            match = re.search(r"^(?:Approval strictness|Selected):\s*(\S.*)$", text, re.MULTILINE | re.IGNORECASE)
             if match:
                 value = match.group(1).strip().split()[0].strip("`").upper()
                 if value not in {"STRICT", "STANDARD", "PERMISSIVE", "UNRESOLVED"}:

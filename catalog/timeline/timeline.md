@@ -14,7 +14,7 @@ Travel time is consequential when the story depends on arrival, pursuit, message
 
 ## Record
 
-Maintain events in `timeline/EVENT.md` with date or range, duration, participants and their ages at the time, causal position, and the effects owed. Record chronology and presentation order separately — they are different facts, and conflating them produces false continuity errors.
+Maintain events in `timeline/EVENT.md` with date or range, duration, participants and their ages at the time, causal position, and the effects owed. Record chronology and presentation order separately — they are different facts, and conflating them produces false continuity errors. When available, run `check_timeline.py` to detect causal/ordering cycles, missing event links, and missing knowledge acquisition points.
 
 ## Ordering and dependency
 
@@ -38,4 +38,4 @@ Record non-linear presentation separately from chronology. The order in which th
 
 ## Coordination
 
-Use `causality-engine` to verify that ordering is causally necessary, `consequence-engine` for downstream effects of a time change, `consequence` propagation through factions, and `version-control` for branch divergence and merges.
+Use `causality-engine` to verify that ordering is causally necessary, `consequence-engine` for downstream effects of a time change, consequence propagation through factions, and `version-control` for branch divergence and merges.

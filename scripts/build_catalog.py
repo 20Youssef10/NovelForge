@@ -37,7 +37,7 @@ SKILLS = ROOT / "skills"
 CATALOG = ROOT / "catalog"
 
 # Bump when skill content changes so OpenCode refreshes its cache.
-CATALOG_VERSION = "3"
+CATALOG_VERSION = "4"
 
 
 def strip_frontmatter(text: str) -> str:

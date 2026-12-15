@@ -34,23 +34,25 @@ Canon states: `PERMANENT_CANON`, `ARC_CANON`, `CHAPTER_CANON`, `SCENE_STATE`, `P
 | Canon | `canon/` | filled |
 | Characters and bonds | `characters/` | filled |
 | Power system | `power_system/` | filled |
-| Chapters and scenes | `chapters/` | partial — 3 of 9 planned |
+| Chapters and scenes | `chapters/` | omitted from 16-file sample (chapters 1–3 planned; 4–9 unplanned) |
 | Timeline | `timeline/` | filled |
 | Mysteries | `mysteries/` | filled |
-| Reader information | `reader/` | filled |
-| Foreshadowing | `foreshadowing/` | filled |
+| Reader information | `reader/` | omitted from 16-file sample |
+| Foreshadowing | `foreshadowing/` | omitted from 16-file sample |
 | Narrative obligations | `obligations/` | filled |
-| Causality | `causality/` | one chain recorded |
-| Narrative graph | `graph/` | filled |
-| Style and voice | `style/` | filled |
-| Glossary | `glossary/` | filled |
+| Causality | `causality/` | omitted from 16-file sample (one chain noted in timeline) |
+| Narrative graph | `graph/` | omitted from 16-file sample |
+| Style and voice | `style/` | omitted from 16-file sample |
+| Glossary | `glossary/` | omitted from 16-file sample |
 | Findings | `quality/` | filled |
 | Audit runs | `audit/` | one run recorded |
+| Context budget | `context/` | one packet recorded |
 
-Deliberately absent: `mysteries/` is present but `factions/` is not, because the
-Guild and the Salt Compact are represented through their effects on characters
-rather than modelled as institutions yet. `series/` is absent; this is a standalone
-novel. Empty directories would be noise.
+Deliberately absent: `factions/` is absent because the Guild and the Salt Compact are
+represented through their effects on characters rather than modelled as institutions yet.
+`series/` is absent; this is a standalone novel. Only the 16 worked-example files live on
+disk; the omitted directories above are documented as sample omissions rather than created
+as empty folders.
 
 ## System notes
 Project files are canonical. Memory accelerates retrieval and never overrides them.

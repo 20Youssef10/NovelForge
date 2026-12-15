@@ -48,13 +48,30 @@ class HostCompatibilitySmokeTests(unittest.TestCase):
 
     def test_commands_and_session_hook_are_discoverable(self) -> None:
         commands = sorted((ROOT / "commands").glob("*.md"))
-        self.assertEqual(len(commands), 20)
-        self.assertTrue((ROOT / "commands" / "novel-check.md").is_file())
+        self.assertEqual(len(commands), 30)
+        for expected in ("novel-check.md", "blind-read.md", "feedback.md", "export.md", "dashboard.md", "timeline.md"):
+            self.assertTrue((ROOT / "commands" / expected).is_file())
         for command in commands:
             self.assertIn("description:", command.read_text(encoding="utf-8"))
         event = load_json("hooks/hooks.json")
         self.assertTrue(event["hooks"]["SessionStart"])
         self.assertTrue((ROOT / "hooks" / "session_start.py").is_file())
+
+    def test_bundled_scripts_ship_inside_orchestrator_skill(self) -> None:
+        scripts_dir = ROOT / "skills" / "novel-orchestrator" / "scripts"
+        for name in (
+            "check_project.py",
+            "project_report.py",
+            "impact_preview.py",
+            "verify_import.py",
+            "measure_packet.py",
+            "lint_prose.py",
+            "check_timeline.py",
+            "export_manuscript.py",
+            "export_dashboard.py",
+            "scaffold_helper.py",
+        ):
+            self.assertTrue((scripts_dir / name).is_file())
 
 
 if __name__ == "__main__":

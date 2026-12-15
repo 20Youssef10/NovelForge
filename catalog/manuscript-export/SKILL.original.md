@@ -1,0 +1,2 @@
+name: manuscript-export
+description: Run pre-flight readiness checks across quality gates, retcon migrations, glossary consistency, and branch isolation before assembling a clean reading manuscript or beta-reader packet. Use when compiling chapters or scenes for human review, editing, or release.

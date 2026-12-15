@@ -25,14 +25,14 @@ Chronology vs presentation order: identical
 
 ## Effects
 Immediate consequences: Wenna sees Ilvar at the seal stones and does not report it
-Delayed consequences: the silence is the basis of O-001 and F-002, and shapes the
+Delayed consequences: the silence is the basis of O-001 and FS-002, and shapes the
 Chapter 6 choice
 Graph edges created: Wenna CAUSED_BY tide; Wenna KNOWS Ilvar was at the stones
 Faction and world state changes: none yet recorded
 
 ## Dependencies
 Chapters relying on this: 3, 5, 6, 7
-Obligations arising: O-001, F-002
+Obligations arising: O-001, FS-002
 Mystery information states changed: the reader learns Wenna has seen something
 
 ## Audit

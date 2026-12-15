@@ -1,6 +1,6 @@
 # Findings Ledger
 
-Stateful record of everything `critique`, `quality-gate`, and the analysis engines have reported. Without this, the same Critical finding is re-reported on every run and nothing tracks whether it was ever fixed.
+Stateful record of everything `critique`, `quality-gate`, and the analysis engines have reported (`F-###` IDs; foreshadowing uses `FS-###`). Without this, the same Critical finding is re-reported on every run and nothing tracks whether it was ever fixed.
 
 Scope: novel / arc / chapter
 Opened:

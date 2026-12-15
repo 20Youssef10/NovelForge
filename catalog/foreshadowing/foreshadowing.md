@@ -1,6 +1,6 @@
 # Foreshadowing v2.1
 
-Assign stable IDs to every meaningful setup and track it from planning through payoff. A setup that is not registered is a setup that will be forgotten.
+Assign stable IDs (`FS-###`, distinct from `F-###` quality findings) to every meaningful setup and track it from planning through payoff. A setup that is not registered is a setup that will be forgotten.
 
 ## Lifecycle
 

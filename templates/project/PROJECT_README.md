@@ -46,8 +46,12 @@ novel-project/
 ├── tension/          tension audits
 ├── research/         claims and sources
 ├── glossary/         canonical terminology
-├── versions/         snapshots and branches
+├── versions/         snapshots, branches, and exports
 ├── memory/           scoped agent memory
+├── context/          sized context packets
+├── audit/            cross-engine audit runs
+├── import/           manuscript intake logs
+├── quality/          findings ledger and external feedback
 ├── workspace/        project registry
 └── quality-check.md
 ```

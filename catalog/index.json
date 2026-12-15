@@ -2,28 +2,35 @@
   "skills": [
     {
       "name": "anti-cliche",
-      "version": "3",
+      "version": "4",
       "files": [
         "anti-cliche.md"
       ]
     },
     {
       "name": "author-profile",
-      "version": "3",
+      "version": "4",
       "files": [
         "author-profile.md"
       ]
     },
     {
       "name": "battle-choreography",
-      "version": "3",
+      "version": "4",
       "files": [
         "battle-choreography.md"
       ]
     },
     {
+      "name": "blind-reader",
+      "version": "4",
+      "files": [
+        "blind-reader.md"
+      ]
+    },
+    {
       "name": "canon-manager",
-      "version": "3",
+      "version": "4",
       "files": [
         "canon-manager.md",
         "references/CHANGE_PROCEDURE.md"
@@ -31,63 +38,63 @@
     },
     {
       "name": "causality-engine",
-      "version": "3",
+      "version": "4",
       "files": [
         "causality-engine.md"
       ]
     },
     {
       "name": "character-arc-engine",
-      "version": "3",
+      "version": "4",
       "files": [
         "character-arc-engine.md"
       ]
     },
     {
       "name": "character-development",
-      "version": "3",
+      "version": "4",
       "files": [
         "character-development.md"
       ]
     },
     {
       "name": "character-simulation",
-      "version": "3",
+      "version": "4",
       "files": [
         "character-simulation.md"
       ]
     },
     {
       "name": "consequence-engine",
-      "version": "3",
+      "version": "4",
       "files": [
         "consequence-engine.md"
       ]
     },
     {
       "name": "context-budget",
-      "version": "3",
+      "version": "4",
       "files": [
         "context-budget.md"
       ]
     },
     {
       "name": "context-manager",
-      "version": "3",
+      "version": "4",
       "files": [
         "context-manager.md"
       ]
     },
     {
       "name": "continuity",
-      "version": "3",
+      "version": "4",
       "files": [
         "continuity.md"
       ]
     },
     {
       "name": "critique",
-      "version": "3",
+      "version": "4",
       "files": [
         "critique.md",
         "references/CHECK_CATALOGUE.md"
@@ -95,35 +102,42 @@
     },
     {
       "name": "cross-engine-audit",
-      "version": "3",
+      "version": "4",
       "files": [
         "cross-engine-audit.md"
       ]
     },
     {
       "name": "dialogue",
-      "version": "3",
+      "version": "4",
       "files": [
         "dialogue.md"
       ]
     },
     {
       "name": "faction-simulation",
-      "version": "3",
+      "version": "4",
       "files": [
         "faction-simulation.md"
       ]
     },
     {
+      "name": "feedback-intake",
+      "version": "4",
+      "files": [
+        "feedback-intake.md"
+      ]
+    },
+    {
       "name": "foreshadowing",
-      "version": "3",
+      "version": "4",
       "files": [
         "foreshadowing.md"
       ]
     },
     {
       "name": "generic-writing-detector",
-      "version": "3",
+      "version": "4",
       "files": [
         "generic-writing-detector.md",
         "references/PATTERNS.md"
@@ -131,28 +145,35 @@
     },
     {
       "name": "localisation",
-      "version": "3",
+      "version": "4",
       "files": [
         "localisation.md"
       ]
     },
     {
+      "name": "manuscript-export",
+      "version": "4",
+      "files": [
+        "manuscript-export.md"
+      ]
+    },
+    {
       "name": "manuscript-import",
-      "version": "3",
+      "version": "4",
       "files": [
         "manuscript-import.md"
       ]
     },
     {
       "name": "memory-manager",
-      "version": "3",
+      "version": "4",
       "files": [
         "memory-manager.md"
       ]
     },
     {
       "name": "mystery-engine",
-      "version": "3",
+      "version": "4",
       "files": [
         "mystery-engine.md",
         "references/FAIRNESS.md"
@@ -160,77 +181,87 @@
     },
     {
       "name": "narrative-graph",
-      "version": "3",
+      "version": "4",
       "files": [
         "narrative-graph.md"
       ]
     },
     {
       "name": "narrative-style",
-      "version": "3",
+      "version": "4",
       "files": [
         "narrative-style.md"
       ]
     },
     {
       "name": "narrative-voice",
-      "version": "3",
+      "version": "4",
       "files": [
         "narrative-voice.md"
       ]
     },
     {
       "name": "novel-orchestrator",
-      "version": "3",
+      "version": "4",
       "files": [
-        "novel-orchestrator.md"
+        "novel-orchestrator.md",
+        "scripts/check_project.py",
+        "scripts/check_timeline.py",
+        "scripts/export_dashboard.py",
+        "scripts/export_manuscript.py",
+        "scripts/impact_preview.py",
+        "scripts/lint_prose.py",
+        "scripts/measure_packet.py",
+        "scripts/project_report.py",
+        "scripts/scaffold_helper.py",
+        "scripts/verify_import.py"
       ]
     },
     {
       "name": "novel-planner",
-      "version": "3",
+      "version": "4",
       "files": [
         "novel-planner.md"
       ]
     },
     {
       "name": "onboarding",
-      "version": "3",
+      "version": "4",
       "files": [
         "onboarding.md"
       ]
     },
     {
       "name": "pacing-engine",
-      "version": "3",
+      "version": "4",
       "files": [
         "pacing-engine.md"
       ]
     },
     {
       "name": "payoff-debt",
-      "version": "3",
+      "version": "4",
       "files": [
         "payoff-debt.md"
       ]
     },
     {
       "name": "plot-engineering",
-      "version": "3",
+      "version": "4",
       "files": [
         "plot-engineering.md"
       ]
     },
     {
       "name": "power-exploit",
-      "version": "3",
+      "version": "4",
       "files": [
         "power-exploit.md"
       ]
     },
     {
       "name": "power-system",
-      "version": "3",
+      "version": "4",
       "files": [
         "power-system.md",
         "references/SCALING_AND_EXPLOITS.md"
@@ -238,119 +269,119 @@
     },
     {
       "name": "project-scaffold",
-      "version": "3",
+      "version": "4",
       "files": [
         "project-scaffold.md"
       ]
     },
     {
       "name": "project-settings",
-      "version": "3",
+      "version": "4",
       "files": [
         "project-settings.md"
       ]
     },
     {
       "name": "quality-gate",
-      "version": "3",
+      "version": "4",
       "files": [
         "quality-gate.md"
       ]
     },
     {
       "name": "reader-knowledge",
-      "version": "3",
+      "version": "4",
       "files": [
         "reader-knowledge.md"
       ]
     },
     {
       "name": "research",
-      "version": "3",
+      "version": "4",
       "files": [
         "research.md"
       ]
     },
     {
       "name": "research-provenance",
-      "version": "3",
+      "version": "4",
       "files": [
         "research-provenance.md"
       ]
     },
     {
       "name": "scene-writing",
-      "version": "3",
+      "version": "4",
       "files": [
         "scene-writing.md"
       ]
     },
     {
       "name": "series-manager",
-      "version": "3",
+      "version": "4",
       "files": [
         "series-manager.md"
       ]
     },
     {
       "name": "style-drift",
-      "version": "3",
+      "version": "4",
       "files": [
         "style-drift.md"
       ]
     },
     {
       "name": "symbolism-motif",
-      "version": "3",
+      "version": "4",
       "files": [
         "symbolism-motif.md"
       ]
     },
     {
       "name": "tension-engine",
-      "version": "3",
+      "version": "4",
       "files": [
         "tension-engine.md"
       ]
     },
     {
       "name": "theme-engine",
-      "version": "3",
+      "version": "4",
       "files": [
         "theme-engine.md"
       ]
     },
     {
       "name": "timeline",
-      "version": "3",
+      "version": "4",
       "files": [
         "timeline.md"
       ]
     },
     {
       "name": "trope-manager",
-      "version": "3",
+      "version": "4",
       "files": [
         "trope-manager.md"
       ]
     },
     {
       "name": "version-control",
-      "version": "3",
+      "version": "4",
       "files": [
         "version-control.md"
       ]
     },
     {
       "name": "workspace-manager",
-      "version": "3",
+      "version": "4",
       "files": [
         "workspace-manager.md"
       ]
     },
     {
       "name": "worldbuilding",
-      "version": "3",
+      "version": "4",
       "files": [
         "worldbuilding.md"
       ]

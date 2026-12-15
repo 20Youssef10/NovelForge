@@ -554,11 +554,20 @@ def check_language(r: Report, skills: dict[str, str], templates: set[str]) -> No
         text = (ROOT / "templates" / rel).read_text(encoding="utf-8")
         for match in set(pattern.findall(text)):
             hits.append(f"templates/{rel}: {match}")
+    for subdir in ("commands", "examples"):
+        base = ROOT / subdir
+        if not base.is_dir():
+            continue
+        for path in sorted(base.rglob("*.md")):
+            text = path.read_text(encoding="utf-8")
+            rel = path.relative_to(ROOT).as_posix()
+            for match in set(pattern.findall(text)):
+                hits.append(f"{rel}: {match}")
     if hits:
         for hit in sorted(hits):
             r.fail(section, f"en-US spelling {hit}")
     else:
-        r.ok(section, "no en-US spellings in skills or templates")
+        r.ok(section, "no en-US spellings in skills, templates, commands, or examples")
 
 
 def check_version_agreement(r: Report, manifests: dict[str, dict], skills: dict[str, str]) -> None:
@@ -850,6 +859,60 @@ def check_examples(r: Report) -> None:
         if path.is_file() and "UNRESOLVED" not in path.read_text(encoding="utf-8"):
             r.warn(section, f"{rel} records open questions but never marks them UNRESOLVED")
 
+    # Domain index consistency: domains marked filled/partial without an omission note must exist.
+    if (base / "factions").exists():
+        r.fail(section, "examples/salt-and-ember/factions/ exists; example must stay deliberately incomplete")
+    bible_text = (base / "NOVEL_BIBLE.md").read_text(encoding="utf-8") if (base / "NOVEL_BIBLE.md").is_file() else ""
+    for line in bible_text.splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        cols = [c.strip().strip("`") for c in line.strip().strip("|").split("|")]
+        if len(cols) < 3:
+            continue
+        directory, state = cols[1], cols[2].lower()
+        if any(tok in state for tok in ("omitted", "absent", "unplanned", "skipped")):
+            continue
+        if any(tok in state for tok in ("filled", "partial", "recorded")):
+            for ref in re.findall(r"([A-Za-z0-9_.-]+/?)", directory):
+                if not (base / ref.rstrip("/")).exists():
+                    r.fail(section, f"example NOVEL_BIBLE claims {ref!r} is {state!r}, but it is absent on disk")
+
+
+def check_bundled_scripts(r: Report) -> None:
+    """Project utilities shipped under novel-orchestrator/scripts must match scripts/."""
+    section = "Bundled scripts"
+    expected = (
+        "check_project.py",
+        "project_report.py",
+        "impact_preview.py",
+        "verify_import.py",
+        "measure_packet.py",
+        "lint_prose.py",
+        "check_timeline.py",
+        "export_manuscript.py",
+        "export_dashboard.py",
+        "scaffold_helper.py",
+    )
+    bundle_dir = ROOT / "skills" / ORCHESTRATOR / "scripts"
+    if not bundle_dir.is_dir():
+        r.fail(section, f"{bundle_dir.relative_to(ROOT)} missing")
+        return
+    mismatches = 0
+    for name in expected:
+        src = ROOT / "scripts" / name
+        dst = bundle_dir / name
+        if not src.is_file():
+            r.fail(section, f"canonical scripts/{name} missing")
+            mismatches += 1
+        elif not dst.is_file():
+            r.fail(section, f"bundled skills/{ORCHESTRATOR}/scripts/{name} missing")
+            mismatches += 1
+        elif src.read_bytes() != dst.read_bytes():
+            r.fail(section, f"skills/{ORCHESTRATOR}/scripts/{name} drifted from scripts/{name}")
+            mismatches += 1
+    if not mismatches:
+        r.ok(section, f"all {len(expected)} bundled project scripts match canonical scripts/")
+
 
 def check_catalog(r: Report) -> None:
     """The OpenCode HTTP catalog must match the canonical skills."""
@@ -927,6 +990,7 @@ def main() -> int:
     check_language(report, skills, templates)
     check_no_stale_version_labels(report, skills)
     check_examples(report)
+    check_bundled_scripts(report)
     check_catalog(report)
 
     print(report.render())

@@ -17,15 +17,16 @@ itself.
 It does this and nothing else:
 
 1. Walks upward from the working directory looking for a `NOVEL_BIBLE.md`.
-2. If it finds one, reads the title, status, canon branch, open Critical findings
-   count, and open obligation count from that project.
+2. If it finds one, reads the title, status, canon branch, project settings summary,
+   incomplete retcon migrations, pending branch merges, open Critical findings count,
+   and open obligation count from that project.
 3. Prints them as session context.
 
-It does not read, write, or transmit any file. If it finds no project it prints
+It does not modify or transmit any file. If it finds no project it prints
 nothing and exits successfully. It never fails a session.
 
-The script is in the repository and is readable in full: about 130 lines of
-dependency-free Python.
+The script is in the repository and is readable in full: dependency-free Python
+with zero network calls.
 
 ## What your novel project contains
 

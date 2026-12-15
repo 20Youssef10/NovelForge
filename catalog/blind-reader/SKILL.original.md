@@ -1,0 +1,2 @@
+name: blind-reader
+description: Simulate a spoiler-isolated reader using only drafted prose up to a chosen cutoff chapter, withholding the Novel Bible, author truth, and future plans to detect under-signposted clues, accidental spoilers, and clarity gaps. Use when testing mystery fairness, foreshadowing subtlety, or reader comprehension.

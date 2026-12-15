@@ -18,7 +18,7 @@ Fears: becoming the kind of person who weighs thirty-one lives against nine and
 finds the arithmetic clean
 Goals: keep the Cormorant; be told she was wrong about the sealing and be able to
 prove it
-Flaws: treats her own judgment as more reliable than it is; cannot ask for help
+Flaws: treats her own judgement as more reliable than it is; cannot ask for help
 without framing it as an instruction
 Secrets: saw her master at the seal stones the night the route closed, and said
 nothing

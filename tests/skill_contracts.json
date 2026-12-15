@@ -57,5 +57,29 @@
       "| `SERIES` |",
       "| `POWER_FANTASY` |"
     ]
+  },
+  {
+    "name": "blind-reader enforces spoiler isolation before comparing state",
+    "file": "skills/blind-reader/SKILL.md",
+    "required_phrases": [
+      "Exclude `NOVEL_BIBLE.md`, `canon/`, `mysteries/MYSTERY.md`, `obligations/`, `reader/READER_STATE.md`, `knowledge/LEDGER.md`, and any plans beyond the cutoff.",
+      "only *after* recording the blind observations."
+    ]
+  },
+  {
+    "name": "feedback-intake guards voice and verifies claims before edits",
+    "file": "skills/feedback-intake/SKILL.md",
+    "required_phrases": [
+      "Verify facts, preserve voice, and isolate decisions.",
+      "Any suggestion that alters canon, character fate, or rules routes through `canon-manager` and requires explicit author approval before execution."
+    ]
+  },
+  {
+    "name": "manuscript-export enforces readiness and branch isolation",
+    "file": "skills/manuscript-export/SKILL.md",
+    "required_phrases": [
+      "Never mix non-`MAIN` branch drafts into a `MAIN` export unless the author explicitly requested a branch build.",
+      "Never edit source scenes during export"
+    ]
   }
 ]

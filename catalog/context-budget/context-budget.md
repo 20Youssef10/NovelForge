@@ -24,7 +24,7 @@ tokens ≈ characters / 4        for prose and markdown
 tokens ≈ lines × 12            for tabular records
 ```
 
-Treat these as a floor, not an estimate, since JSON, tables, and YAML frontmatter inflate. When a figure lands within 20% of the budget, measure more carefully rather than proceeding.
+Treat these as a floor, not an estimate, since JSON, tables, and YAML frontmatter inflate. When available, run `measure_packet.py` (from `<NovelForge-install>/scripts/` or `novel-orchestrator` `scripts/`) to measure candidate files or a Context Packet before loading. When a figure lands within 20% of the budget, measure more carefully rather than proceeding.
 
 Rank every candidate section before loading anything:
 

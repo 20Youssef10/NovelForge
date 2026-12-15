@@ -18,7 +18,7 @@ Budget: 20,000 tokens allocated, 16,400 used
 | `consequence-engine` | The argument changes their alliance | Acknowledged in Ch 5 | — |
 | `character-simulation` | Would Wenna say any of this under this pressure | Plausible; she is blunt under duress as specified | — |
 | `reader-knowledge` | Reader knows more than Wenna about the stones | Intentional irony, not a leak | — |
-| `foreshadowing` | F-002 is planted in this chapter | F-002 reaffirmed | — |
+| `foreshadowing` | FS-002 is planted in this chapter | FS-002 reaffirmed | — |
 | `payoff-debt` | O-005 due this chapter | Carried, not paid | — |
 | `pacing-engine` | Scene function against length | One Major finding | F-101 |
 | `tension-engine` | The argument has stakes | Weak-but-present; the rope ladder holds it | — |

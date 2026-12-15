@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "NovelForge — skills-first agentic novel-writing system for long-form fiction",
-    "version": "2.7.0"
+    "version": "2.8.0"
   },
   "plugins": [
     {
       "name": "novelforge",
       "source": "./",
-      "description": "49 specialist novel-writing engines with a narrative graph, canon governance, and risk-based approval gates."
+      "description": "52 specialist novel-writing engines with a narrative graph, canon governance, and risk-based approval gates."
     }
   ]
 }

@@ -19,7 +19,7 @@ the system inventing an answer and later treating that answer as intentional.
 - Why unresolved: deliberately open; the author wants the ambiguity preserved
 - Candidate answers: a scar; a shortened lifespan; nothing observable
 - Which is canon now: none
-- Affected areas: power system limits, foreshadow F-004, relationship R-001
+- Affected areas: power system limits, foreshadow FS-004, relationship R-001
 - Deadline or reveal target: UNRESOLVED
 - Blocks what: the Chapter 9 ending
 - Resolved on / by: —

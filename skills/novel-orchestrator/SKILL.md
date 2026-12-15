@@ -42,27 +42,28 @@ Route only to the specialists the task requires. Use `context-manager` for any m
 
 | Domain | Route to |
 | --- | --- |
-| Project setup from scratch | `project-scaffold`, `project-settings` |
-| Project record integrity check | `check_project.py`, `narrative-graph`, `payoff-debt` |
-| Project health summary | `project_report.py`, `quality-gate`, `payoff-debt` |
-| Canon change impact preview | `canon-manager`, `impact_preview.py` |
-| Existing draft intake | `manuscript-import` |
+| Project setup from scratch | `project-scaffold`, `project-settings`, `scripts/scaffold_helper.py` |
+| Project record integrity check | `scripts/check_project.py`, `narrative-graph`, `payoff-debt` |
+| Project health summary & dashboard | `scripts/project_report.py`, `scripts/export_dashboard.py`, `quality-gate`, `payoff-debt` |
+| Canon change impact preview | `canon-manager`, `scripts/impact_preview.py` |
+| Existing draft intake | `manuscript-import`, `scripts/verify_import.py` |
+| External beta-reader / editor feedback | `feedback-intake`, `critique` |
 | Project-wide or multi-engine audit | `cross-engine-audit` |
-| Context sizing and trimming | `context-budget` |
+| Context sizing and trimming | `context-budget`, `scripts/measure_packet.py` |
 | First-time user orientation | `onboarding` |
 | Architecture, saga/arc/chapter/scene planning | `novel-planner`, `plot-engineering` |
 | Character construction and identity | `character-development`, `character-arc-engine` |
 | Decision plausibility and behaviour | `character-simulation` |
 | Scene execution and prose drafting | `scene-writing`, `dialogue`, `narrative-style` |
 | Narrator, POV, focalisation, reliability | `narrative-voice` |
-| Style DNA, drift, generic prose | `narrative-style`, `style-drift`, `generic-writing-detector` |
+| Style DNA, drift, generic prose, glossary lint | `narrative-style`, `style-drift`, `generic-writing-detector`, `scripts/lint_prose.py` |
 | Clichés, genre conventions, subversions | `anti-cliche`, `trope-manager` |
 | Themes, motifs, recurring imagery | `theme-engine`, `symbolism-motif` |
-| Mystery, clues, reveals, secrets | `mystery-engine`, `reader-knowledge` |
+| Mystery, clues, reveals, secrets | `mystery-engine`, `reader-knowledge`, `blind-reader` |
 | Setups, promises, payoffs | `foreshadowing`, `payoff-debt` |
 | Causal chains and downstream effects | `causality-engine`, `consequence-engine` |
 | Tempo, escalation, pressure | `pacing-engine`, `tension-engine` |
-| Chronology and event order | `timeline` |
+| Chronology and event order | `timeline`, `scripts/check_timeline.py` |
 | Cross-scene fact consistency | `continuity` |
 | Durable entity and dependency tracking | `narrative-graph` |
 | World rules, cultures, factions, institutions | `worldbuilding`, `faction-simulation` |
@@ -73,6 +74,7 @@ Route only to the specialists the task requires. Use `context-manager` for any m
 | Factual grounding and sources | `research`, `research-provenance` |
 | Translation and adaptation | `localisation` |
 | Snapshots, branches, merges, rollback | `version-control` |
+| Clean reading build and readiness export | `manuscript-export`, `scripts/export_manuscript.py` |
 | Cross-novel boundaries and project selection | `workspace-manager` |
 | Series-level shared canon across novels | `series-manager` |
 | Author preferences | `author-profile` |

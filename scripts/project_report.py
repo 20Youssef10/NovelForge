@@ -7,10 +7,10 @@ import argparse
 import json
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
-from check_project import check_project, tables
+from check_project import check_project, parse_chapter_window, tables
 
 OPEN_OBLIGATIONS = {"OPEN", "BLOCKED"}
 OPEN_QUESTIONS = {"OPEN", "DEFERRED"}
@@ -52,6 +52,16 @@ def report(project: Path) -> dict:
         for row in obligations if row["Status"].upper() in OPEN_OBLIGATIONS
     ]
 
+    chapter_windows: dict[int, list[str]] = defaultdict(list)
+    for item in open_obligations:
+        for ch in parse_chapter_window(item["window"]):
+            chapter_windows[ch].append(item["id"])
+    overloaded_windows = [
+        {"chapter": ch, "obligations": ids, "count": len(ids)}
+        for ch, ids in sorted(chapter_windows.items())
+        if len(ids) >= 3
+    ]
+
     finding_path = project / "quality" / "FINDINGS.md"
     findings = indexed_rows(finding_path, ("ID", "Severity", "Finding")) if finding_path.is_file() else []
     accepted_ids: set[str] = set()
@@ -78,6 +88,40 @@ def report(project: Path) -> dict:
         {"id": row["ID"], "question": row["Question"], "status": row["Status"], "file": f"canon/unresolved.md:{row['line']}"}
         for row in questions if row["Status"].upper() in OPEN_QUESTIONS
     ]
+
+    retcon_path = project / "canon" / "retcons.md"
+    retcon_rows = indexed_rows(retcon_path, ("ID", "Migration")) if retcon_path.is_file() else []
+    incomplete_retcons = [
+        {"id": row["ID"], "migration": row["Migration"], "file": f"canon/retcons.md:{row['line']}"}
+        for row in retcon_rows
+        if re.fullmatch(r"(?:RC|R)-\d+", row["ID"], re.IGNORECASE)
+        and row["Migration"].strip().upper() not in {"", "COMPLETE"}
+    ]
+
+    proposal_path = project / "versions" / "MERGE_PROPOSAL.md"
+    pending_merges: list[dict] = []
+    if proposal_path.is_file():
+        ptext = proposal_path.read_text(encoding="utf-8", errors="replace")
+        pbranch = field(ptext, "Branch")
+        papproval = field(ptext, "Author approval")
+        if pbranch and papproval and "PENDING" in papproval.upper():
+            pending_merges.append({"branch": pbranch, "approval": papproval, "file": "versions/MERGE_PROPOSAL.md"})
+
+    mysteries_dir = project / "mysteries"
+    active_mysteries: list[dict] = []
+    if mysteries_dir.is_dir():
+        for mpath in sorted(mysteries_dir.rglob("*.md")):
+            mtext = mpath.read_text(encoding="utf-8", errors="replace")
+            mid = field(mtext, "ID")
+            mstatus = field(mtext, "Status")
+            mquestion = field(mtext, "Central question")
+            if mid and mstatus and mstatus.upper() in {"OPEN", "PARTIALLY_SOLVED"}:
+                active_mysteries.append({
+                    "id": mid,
+                    "status": mstatus,
+                    "question": mquestion or "",
+                    "file": mpath.relative_to(project).as_posix(),
+                })
 
     chapter_counts: Counter[str] = Counter()
     chapter_records = 0
@@ -112,10 +156,16 @@ def report(project: Path) -> dict:
         suggested_focus = "Review open Critical findings before additional drafting."
     elif integrity_counts["ERROR"]:
         suggested_focus = "Repair structural integrity errors before making project-wide changes."
+    elif incomplete_retcons:
+        suggested_focus = "Finish incomplete retcon migrations before further drafting."
+    elif pending_merges:
+        suggested_focus = "Review pending branch merge proposals awaiting author approval."
     elif any(item["status"].upper() == "BLOCKED" for item in open_obligations):
         suggested_focus = "Resolve or explicitly reschedule blocked obligations."
     elif severity_counts.get("MAJOR"):
         suggested_focus = "Review open Major findings and decide whether they block current drafting."
+    elif overloaded_windows:
+        suggested_focus = "Deconflict overloaded payoff windows before drafting the affected chapters."
     elif unresolved:
         suggested_focus = "Decide which unresolved canon questions block current planning."
     elif open_obligations:
@@ -131,12 +181,25 @@ def report(project: Path) -> dict:
         "obligations": {
             "open_or_blocked": len(open_obligations),
             "by_status": dict(Counter(item["status"].upper() for item in open_obligations)),
+            "overloaded_windows": overloaded_windows,
             "items": open_obligations,
         },
         "findings": {
             "open": len(open_findings),
             "by_severity": dict(severity_counts),
             "items": open_findings,
+        },
+        "retcons": {
+            "incomplete_migrations": len(incomplete_retcons),
+            "items": incomplete_retcons,
+        },
+        "pending_merges": {
+            "count": len(pending_merges),
+            "items": pending_merges,
+        },
+        "active_mysteries": {
+            "count": len(active_mysteries),
+            "items": active_mysteries,
         },
         "unresolved_canon_questions": {"count": len(unresolved), "items": unresolved},
         "chapter_plans": {
@@ -175,7 +238,13 @@ def main() -> int:
         return 0
     print(f"{result['title']} — {result['status']} (branch: {result['canon_branch']})")
     print(f"Open/blocked obligations: {result['obligations']['open_or_blocked']}")
+    if result["obligations"]["overloaded_windows"]:
+        windows = ", ".join(f"Ch {w['chapter']} ({w['count']})" for w in result["obligations"]["overloaded_windows"])
+        print(f"Overloaded payoff windows: {windows}")
     print(f"Open findings: {result['findings']['open']} {result['findings']['by_severity']}")
+    print(f"Incomplete retcon migrations: {result['retcons']['incomplete_migrations']}")
+    print(f"Pending branch merges: {result['pending_merges']['count']}")
+    print(f"Active mysteries: {result['active_mysteries']['count']}")
     print(f"Unresolved canon questions: {result['unresolved_canon_questions']['count']}")
     print(f"Chapter-plan records: {result['chapter_plans']['records']} {result['chapter_plans']['by_status']}")
     print(f"Integrity: {result['integrity']['errors']} error(s), {result['integrity']['warnings']} warning(s)")
@@ -186,6 +255,8 @@ def main() -> int:
         print(f"  {item['file']}: {item['id']} {item['status']} — {item['window']}")
     for item in result["findings"]["items"]:
         print(f"  {item['file']}: {item['id']} {item['severity']} — {item['finding']}")
+    for item in result["retcons"]["items"]:
+        print(f"  {item['file']}: {item['id']} migration={item['migration']}")
     for item in result["unresolved_canon_questions"]["items"]:
         print(f"  {item['file']}: {item['id']} {item['status']} — {item['question']}")
     return 0

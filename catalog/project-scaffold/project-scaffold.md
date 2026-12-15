@@ -53,7 +53,7 @@ approval strictness. Existing manuscripts always use `manuscript-import` instead
 
 ## Extending an existing project
 
-When adding a domain later, copy the template, add the directory to the Novel Bible index, and record why it is now needed. Do not backfill domains the novel has not earned.
+When adding a domain later, copy the template, add the directory to the Novel Bible index, and record why it is now needed. Do not backfill domains the novel has not earned. When adding chapters, scenes, characters, or branches to a growing project, `scaffold_helper.py` allocates next unused canonical IDs and creates template files without overwriting authored records.
 
 ## Rules
 

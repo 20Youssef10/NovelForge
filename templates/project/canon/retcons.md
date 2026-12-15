@@ -2,7 +2,7 @@
 
 Every supersession of established canon. There is no such thing as a quiet retcon: if it is not here, it did not happen.
 
-- ID:
+- ID: (use `RC-###`, distinct from `R-###` relationships)
 - Previous canon (the fact that was true):
 - New canon (what is true now):
 - Reason:

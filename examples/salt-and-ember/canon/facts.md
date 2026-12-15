@@ -8,7 +8,7 @@ Worked example. One fact per entry. Load-bearing facts record what depends on th
 - Established in: Chapter 1, the harbour scene
 - Evidence or reference: `chapters/SCENE_PLAN.md` scene 1.3
 - Load-bearing: yes
-- Dependencies: power limits in `power_system/POWER_SYSTEM.md`, foreshadow F-002, the choice in Chapter 6
+- Dependencies: power limits in `power_system/POWER_SYSTEM.md`, foreshadow FS-002, the choice in Chapter 6
 - Supersedes: —
 - Last reviewed: 2026-09-28
 

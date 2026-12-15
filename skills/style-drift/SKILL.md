@@ -23,7 +23,7 @@ Evidence for intention: sustained change across a span, correlated with a narrat
 
 ## Record
 
-Run audits against `style/STYLE_AUDIT.md`, which carries the dimension table, the intentional-versus-accidental judgement, generic-pattern findings, and any missing baselines.
+Run audits against `style/STYLE_AUDIT.md`, which carries the dimension table, the intentional-versus-accidental judgement, generic-pattern findings, and any missing baselines. When available, run `lint_prose.py` for deterministic glossary, avoided-phrase, language-variant, and quantitative stylometry evidence leads before interpreting voice.
 
 ## Method
 

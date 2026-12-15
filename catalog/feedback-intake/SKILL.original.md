@@ -1,0 +1,2 @@
+name: feedback-intake
+description: Ingest, verify, and triage human beta-reader, critique-partner, and editorial feedback against project canon, Style DNA, and existing findings without overwriting voice or triggering silent rewrites. Use when importing external comments or reconciling conflicting reader notes.

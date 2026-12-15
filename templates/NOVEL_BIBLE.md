@@ -58,8 +58,15 @@ There is no quiet retcon. A change made in a branch does not alter main canon un
 | Terminology | `glossary/` |
 | Versions and branches | `versions/` |
 | Memory | `memory/` |
-| Quality | `quality-check.md` |
+| Context packets | `context/` |
+| Audit runs | `audit/` |
+| Manuscript import | `import/` |
+| Quality and findings | `quality-check.md`, `quality/` |
 | Project registry | `workspace/PROJECT.md` |
+
+## Canonical ID prefixes
+Use distinct prefixes across registers so graph lookups and impact previews stay unambiguous:
+`C-` canon fact · `RC-` retcon · `U-` unresolved canon · `O-` obligation · `FS-` foreshadowing · `F-` quality finding · `M-` mystery · `T-` timeline event · `R-` relationship · `CH-` character · `SC-` scene · `L-` location · `FAC-` faction · `P-` power rule/ability · `CL-` research claim · `SRC-` research source · `TH-` theme · `MT-` motif.
 
 ## Glossary
 Canonical names, invented terms, ranks, places, techniques, and approved translations: `glossary/GLOSSARY.md`. This file is authoritative for terminology. Flag ambiguity rather than silently normalising it.

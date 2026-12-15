@@ -1,10 +1,10 @@
-# NovelForge v2.7.0
+# NovelForge v2.8.0
 
 [![skills.sh](https://skills.sh/b/20Youssef10/NovelForge)](https://skills.sh/20Youssef10/NovelForge)
 
 A skills-first, agentic novel-writing system for long-form fiction. Supports fantasy, dark fantasy, mystery, thriller, psychological fiction, isekai, cultivation, murim, and hybrid projects.
 
-Every skill is a plain `SKILL.md` following the [Agent Skills](https://agentskills.io/specification) open standard, so the same 50 files work across agents without modification. Per-agent manifests are included for the major plugin hosts.
+Every skill is a plain `SKILL.md` following the [Agent Skills](https://agentskills.io/specification) open standard, so the same 53 files work across agents without modification. Per-agent manifests are included for the major plugin hosts.
 
 ## Install
 
@@ -96,7 +96,7 @@ Add `--global` for user scope instead of project scope, and set `DISABLE_TELEMET
 
 Installed skills land in `.agents/skills/` and are recorded in `skills-lock.json`, so `npx skills check` and `npx skills update` work normally. That directory is a real directory, not a link to `skills/`: the CLI would otherwise write third-party skills straight into NovelForge's source, where they are indistinguishable from real engines.
 
-If you use the plugin rather than individual skills, install it as a plugin instead — the plugin carries the orchestrator, the slash commands, and the session hook, which the skills CLI does not.
+If you use the plugin rather than individual skills, install it as a plugin instead — the plugin carries the slash commands and the session hook, while the 10 project utilities are bundled both at repo `scripts/` and inside `skills/novel-orchestrator/scripts/`.
 
 ## Core design
 - File-based Novel Bible as the project source of truth
@@ -109,11 +109,11 @@ If you use the plugin rather than individual skills, install it as a plugin inst
 - Multi-novel workspace isolation
 
 ## Architecture
-49 specialist engines plus the orchestrator, routed by `novel-orchestrator`. The system remains skills-first: the Bible is canonical, the graph stores durable dependencies, memory accelerates retrieval but never overrides project files, branches stay isolated until an explicit merge, and high-impact changes sit behind approval gates.
+52 specialist engines plus the orchestrator, routed by `novel-orchestrator`. The system remains skills-first: the Bible is canonical, the graph stores durable dependencies, memory accelerates retrieval but never overrides project files, branches stay isolated until an explicit merge, and high-impact changes sit behind approval gates.
 
 ## Engines
 
-**Orchestration and state** — `novel-orchestrator`, `context-manager`, `context-budget`, `quality-gate`, `canon-manager`, `workspace-manager`, `author-profile`, `memory-manager`, `version-control`
+**Orchestration and state** — `novel-orchestrator`, `context-manager`, `context-budget`, `quality-gate`, `canon-manager`, `workspace-manager`, `author-profile`, `memory-manager`, `version-control`, `manuscript-export`
 
 **Planning and structure** — `novel-planner`, `plot-engineering`, `pacing-engine`, `tension-engine`, `theme-engine`, `symbolism-motif`
 
@@ -123,29 +123,29 @@ If you use the plugin rather than individual skills, install it as a plugin inst
 
 **Style and originality** — `narrative-style`, `style-drift`, `generic-writing-detector`, `anti-cliche`, `trope-manager`
 
-**Information and continuity** — `mystery-engine`, `reader-knowledge`, `foreshadowing`, `payoff-debt`, `continuity`, `timeline`, `narrative-graph`
+**Information and continuity** — `mystery-engine`, `reader-knowledge`, `blind-reader`, `foreshadowing`, `payoff-debt`, `continuity`, `timeline`, `narrative-graph`
 
 **Causality** — `causality-engine`, `consequence-engine`
 
 **Power, world, and action** — `power-system`, `power-exploit`, `battle-choreography`, `faction-simulation`
 
-**Research and review** — `research`, `research-provenance`, `critique`
+**Research and review** — `research`, `research-provenance`, `critique`, `feedback-intake`
 
 **Project setup** — `project-scaffold`, `project-settings`, `onboarding`
 
 **Intake and audit** — `manuscript-import`, `cross-engine-audit`
 
-50 skills in total: 49 engines plus the orchestrator. Five larger engines also ship a `references/` file holding the depth that is not needed until the skill is actually working on a problem.
+53 skills in total: 52 engines plus the orchestrator. Five larger engines also ship a `references/` file holding the depth that is not needed until the skill is actually working on a problem, and `novel-orchestrator` bundles the project utilities under `scripts/`.
 
 ## Commands
 
-Claude Code users get 20 slash commands from `commands/`: `novel-create`, `novel-check`, `novel-import`, `novel-status`, `novel-report`, `plan`, `write`, `critique`, `gate`, `audit`, `setup`, `budget`, `continuity`, `canon-impact`, `branch`, `payoff`, `mystery`, `power`, `style`, `series`.
+Claude Code users get 30 slash commands from `commands/`: `novel-create`, `novel-check`, `novel-import`, `novel-status`, `novel-report`, `onboarding`, `setup`, `dashboard`, `workspace`, `series`, `plan`, `write`, `budget`, `character`, `mystery`, `blind-read`, `payoff`, `continuity`, `timeline`, `power`, `style`, `canon-impact`, `branch`, `export`, `research`, `localise`, `feedback`, `critique`, `audit`, `gate`.
 
 Other agents get the same workflows by asking in natural language; `templates/COMMANDS.md` is the full command reference.
 
 ## Session context
 
-`hooks/hooks.json` registers a `SessionStart` hook shared by Codex and Claude Code. When a session opens inside a novel project, it injects the project root, title, status, branch, open Critical findings, and open obligation count — so cross-session continuity works without the agent being told where it is. It stays silent outside a project and never fails a session.
+`hooks/hooks.json` registers a `SessionStart` hook shared by Codex and Claude Code. When a session opens inside a novel project, it injects the project root, title, status, branch, POV/tense, approval strictness, disabled engines, incomplete retcon migrations, pending branch merges, open Critical findings, and open obligation count — so cross-session continuity works without the agent being told where it is. It stays silent outside a project and never fails a session.
 
 ## Governance
 Canon states: `PERMANENT_CANON`, `ARC_CANON`, `CHAPTER_CANON`, `SCENE_STATE`, `PROPOSAL`, `UNRESOLVED`, `RECON`.
@@ -183,8 +183,12 @@ novel-project/
 ├── tension/          tension audits
 ├── research/         claims and sources
 ├── glossary/         canonical terminology
-├── versions/         snapshots and branches
+├── versions/         snapshots, branches, and exports
 ├── memory/           scoped agent memory
+├── context/          sized context packets
+├── audit/            cross-engine audit runs
+├── import/           manuscript intake logs
+├── quality/          findings ledger and external feedback
 ├── workspace/        project registry
 └── quality-check.md
 ```
@@ -227,8 +231,7 @@ request.
 
 ### Novel project utilities
 
-These read-only tools check project records and imported evidence; they never edit
-the manuscript or repair project files:
+These offline Python tools check project records, measure packets, lint prose, validate timeline order, and assemble clean reading outputs or dashboards without modifying canonical prose:
 
 ```bash
 python3 scripts/check_project.py /path/to/novel-project
@@ -236,18 +239,15 @@ python3 scripts/project_report.py /path/to/novel-project
 python3 scripts/impact_preview.py /path/to/novel-project C-001 --branch MAIN
 python3 scripts/verify_import.py /path/to/novel-project \
   --source-root /path/to/plain-text-manuscript --strict
+python3 scripts/measure_packet.py /path/to/novel-project --scope scene --packet context/BUDGET.md
+python3 scripts/lint_prose.py /path/to/novel-project
+python3 scripts/check_timeline.py /path/to/novel-project --branch MAIN
+python3 scripts/export_manuscript.py /path/to/novel-project --output /tmp/reading-draft.md
+python3 scripts/export_dashboard.py /path/to/novel-project
+python3 scripts/scaffold_helper.py next-ids /path/to/novel-project
 ```
 
-The project checker validates populated graph registers, obligation IDs/statuses,
-and approval settings while allowing unused domains to remain absent. The health
-report summarises measured registers; the impact preview traces active graph
-neighbours and exact file references but is not a complete semantic audit. The
-import verifier checks each logged verbatim excerpt against the declared UTF-8
-source file and line range. `/novel check` exposes the project integrity workflow.
-Optional scaffold profiles (`MINIMAL`, `MYSTERY`, `SERIES`, `POWER_FANTASY`, and
-`CUSTOM`) suggest domains but never create them without author confirmation.
-The regression suite includes offline host-discovery smoke tests and deterministic
-policy-contract checks; it is not a live model-quality evaluation.
+All 10 project utilities are also bundled inside `skills/novel-orchestrator/scripts/` so `skills.sh` and OpenCode HTTP catalog installs receive runnable tooling as well. The project checker validates populated graph registers, Domain Index parity, retcon migrations, merge proposals, obligation IDs/windows, and approval settings while allowing unused domains to remain absent. `/novel-check` exposes the project integrity workflow. Optional scaffold profiles (`MINIMAL`, `MYSTERY`, `SERIES`, `POWER_FANTASY`, and `CUSTOM`) suggest domains but never create them without author confirmation. The regression suite includes offline host-discovery smoke tests, hook tests, and deterministic script/policy checks; it is not a live model-quality evaluation.
 
 ### What the validator enforces
 

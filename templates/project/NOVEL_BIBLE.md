@@ -51,9 +51,16 @@ Project files are canonical. Memory is an acceleration layer and never outranks 
 | Pacing and tension | `pacing/`, `tension/` | pacing-engine, tension-engine |
 | Research | `research/` | research, research-provenance |
 | Terminology | `glossary/` | localisation |
-| Versions and branches | `versions/` | version-control |
+| Versions and branches | `versions/` | version-control, manuscript-export |
 | Memory | `memory/` | memory-manager |
-| Quality | `quality-check.md` | quality-gate |
+| Context packets | `context/` | context-manager, context-budget |
+| Audit runs | `audit/` | cross-engine-audit |
+| Manuscript import | `import/` | manuscript-import |
+| Quality and findings | `quality-check.md`, `quality/` | quality-gate, critique, feedback-intake |
+| Blind reader checks | `reader/` | blind-reader, reader-knowledge |
+
+## Canonical ID prefixes
+`C-` canon · `RC-` retcon · `U-` unresolved · `O-` obligation · `FS-` foreshadowing · `F-` finding · `M-` mystery · `T-` timeline · `R-` relationship · `CH-` character · `SC-` scene · `L-` location · `FAC-` faction · `P-` power · `CL-` claim · `SRC-` source · `TH-` theme · `MT-` motif.
 
 ## Project registers
 Project (within workspace): `workspace/PROJECT.md`

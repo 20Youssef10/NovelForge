@@ -5,6 +5,60 @@ All notable changes to NovelForge are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.8.0] — 2026-12-15
+
+### Added
+
+- **Three specialist engines** (`blind-reader`, `feedback-intake`, and `manuscript-export`)
+  with templates (`reader/BLIND_READ.md`, `quality/EXTERNAL_FEEDBACK.md`,
+  `versions/EXPORT_RECORD.md`) and orchestrator routing, bringing NovelForge to 53 skills
+  (52 specialist engines + orchestrator) and 63 templates.
+- **Six deterministic project utilities** under `scripts/` (all mirrored inside
+  `skills/novel-orchestrator/scripts/` for `skills.sh` and OpenCode HTTP catalog installs):
+  - `measure_packet.py` — Context Packet token measurement (`chars/4 + table_lines*12`)
+    against scope ceilings.
+  - `lint_prose.py` — glossary term/casing checks, Style DNA avoided phrases, en-GB
+    checks, target chapter length, and non-prescriptive stylometry telemetry.
+  - `check_timeline.py` — DAG cycle detection across `T-###` ordering/causal constraints
+    and mandatory `knowledge/LEDGER.md` acquisition-point checks.
+  - `export_manuscript.py` — branch-isolated manuscript assembly with readiness gates and
+    `UNRESOLVED` leak checks.
+  - `export_dashboard.py` — zero-network offline single-file HTML project dashboard.
+  - `scaffold_helper.py` — next unused canonical ID allocator and non-clobbering template
+    record creator.
+- **Ten slash commands** (`blind-read`, `feedback`, `export`, `dashboard`, `timeline`,
+  `character`, `workspace`, `research`, `localise`, `onboarding`), bringing `commands/`
+  to 30 commands and harmonising `templates/COMMANDS.md`.
+- **Canonical ID prefix convention** (`FS-###` for foreshadowing vs `F-###` for quality
+  findings; `RC-###` for retcons vs `R-###` for relationships) documented across templates,
+  `NOVEL_BIBLE.md`, and `examples/salt-and-ember/`.
+
+### Changed
+
+- Upgraded `check_project.py` and `project_report.py` to check `NOVEL_BIBLE.md` Domain
+  Index parity on disk, incomplete retcon migrations, pending merge proposals, overloaded
+  payoff windows (`>= 3` obligations per chapter), overdue drafted chapters, duplicate
+  register IDs, and active mysteries.
+- Enriched `hooks/session_start.py` to report `PROJECT_SETTINGS.md` approval strictness,
+  autonomy ceiling, disabled engines, incomplete retcon migrations, and pending merges.
+- Extended `scripts/validate.py` to enforce en-GB spelling in `commands/` and `examples/`,
+  verify `examples/salt-and-ember/NOVEL_BIBLE.md` Domain Index consistency, and assert
+  byte-for-byte parity between `scripts/` and `skills/novel-orchestrator/scripts/`.
+- Expanded `tests/test_regressions.py`, `tests/test_compatibility.py`, and
+  `tests/skill_contracts.json` (23 unit/regression tests total), and bumped OpenCode
+  catalog version to `4`.
+
+### Fixed
+
+- Fixed `hooks/session_start.py` counting resolved/accepted Critical findings outside
+  `## Open` (and truncating at 4,000 bytes) and hardcoding obligation column index `5`
+  instead of resolving `Status` by header name.
+- Fixed `examples/salt-and-ember/NOVEL_BIBLE.md` Domain Index claiming omitted sample
+  directories were filled, resolved ID collisions (`FS-002`/`FS-004`/`RC-001`), and fixed
+  an en-US spelling (`judgment` -> `judgement`) in `examples/salt-and-ember/characters/CHARACTER.md`.
+- Fixed stray single-word backticked reference in `skills/timeline/SKILL.md` and ignored
+  Python bytecode (`__pycache__/`, `*.py[cod]`) in `.gitignore`.
+
 ## [2.7.0] — 2026-12-11
 
 ### Added
